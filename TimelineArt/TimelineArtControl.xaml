@@ -1,0 +1,22 @@
+<UserControl x:Class="TimelineArt.View.TimelineArtControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:view="clr-namespace:TimelineArt.View">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.Row="0">
+            <view:TimelineArtSettingsView />
+        </ScrollViewer>
+
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+            <StackPanel>
+                <Button Command="{Binding ExecuteCommand}" Content="▶ アートを描画する" Padding="10" Margin="0,0,0,10" FontWeight="Bold" FontSize="14" Cursor="Hand"/>
+                <TextBlock Text="{Binding StatusMessage}" Foreground="DarkGray" TextWrapping="Wrap" HorizontalAlignment="Center" FontSize="11"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
